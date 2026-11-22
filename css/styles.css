@@ -209,40 +209,37 @@ body.menu-open { overflow: hidden; }
   width: max-content;
   animation: marquee 40s linear infinite;
 }
-.marquee-track--rev { animation-direction: reverse; }
+.marquee-track--rev { animation-direction: reverse; }   /* 2ª faixa: rola pro outro lado */
 .marquee-run {
   display: block;
   white-space: nowrap;
   font-weight: 700;
-  font-size: clamp(1.25rem, 4vw, 2.25rem);
-  line-height: 1;
+  font-size: clamp(1.5rem, 5vw, 3rem);   /* levemente menor (antes: 1.75/6vw/3.5) */
+  line-height: 1.1;
 }
 .marquee-dot { padding: 0 var(--space-md); }
 @keyframes marquee {
   from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  to   { transform: translateX(-50%); }   /* track = 2 runs idênticos: loop perfeito */
 }
 
-/* Cerca do cercado — 3 ripas horizontais cruzadas por paus verticais */
+/* Cerca do cercado (cercado do rancho) — desenhado em CSS puro, sem imagem:
+   3 ripas horizontais cruzadas por paus verticais de canto a canto. */
 .fence {
-  height: 10px;
-  margin: var(--space-xs) 0;
+  height: 24px;
+  margin: var(--space-xs) 0;    /* colado nas legendas (antes: space-sm) */
   background-image:
+    /* paus verticais, de canto a canto */
     repeating-linear-gradient(to right,
-      var(--color-ink) 0 4px, transparent 4px 8px),
+      var(--color-ink) 0 5px, transparent 5px 11vw),
+    /* 3 ripas horizontais (a do meio mais centralizada) */
     linear-gradient(to bottom,
-      transparent 0 2px, var(--color-ink) 2px 4px,
-      transparent 4px 7px, var(--color-ink) 7px 9px,
-      transparent 9px 12px, var(--color-ink) 12px 14px,
-      transparent 14px 16px);
+      transparent 0 3px,   var(--color-ink) 3px 6px,
+      transparent 6px 11px, var(--color-ink) 11px 14px,
+      transparent 14px 19px, var(--color-ink) 19px 22px,
+      transparent 22px 24px);
 }
-.marquee--rev { padding-top: 0; }
-
-@media (min-width: 768px) {
-  .marquee { padding: 0; }
-  .fence { height: 8px; }
-  .marquee-run { font-size: clamp(1.1rem, 3vw, 1.75rem); }
-}
+.marquee--rev { padding-top: 0; }   /* as duas faixas grudadas, cercado só em cima e embaixo */
 
 /* ===== COLEÇÕES — prints ciena: capas grandes lado a lado, legenda DENTRO do tile ===== */
 #colecoes { padding: var(--space-2xl) 0 var(--space-3xl); }
