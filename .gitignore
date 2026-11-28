@@ -3,3 +3,7 @@
 branding.md
 Captura de tela*.png
 FAVE CON.png
+.aider*
+# pastas locais (prints de referência, vault do Obsidian) — não vão pro site
+PRINTS/
+.obsidian/

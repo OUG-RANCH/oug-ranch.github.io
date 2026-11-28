@@ -48,8 +48,8 @@ a { color: inherit; }
   .marquee-track { animation: none; }   /* faixa decorativa: parada */
 }
 
-/* ===== CABEÇALHO — wordmark gigante em TEXTO + links pequenos no topo ===== */
-.masthead { padding: var(--space-sm) var(--gutter) var(--space-lg); }
+/* ===== CABEÇALHO — wordmark grande em TEXTO + links pequenos no topo ===== */
+.masthead { padding: var(--space-sm) var(--gutter) var(--space-md); }
 
 .masthead-links {
   display: flex;
@@ -79,14 +79,20 @@ a { color: inherit; }
   text-decoration-color: var(--color-accent);   /* sublinhado caramelo */
 }
 
-/* Wordmark: TEXTO puro em Inter Bold (não existe arquivo de logo no site) */
+/* Wordmark: TEXTO puro em Inter Bold (não existe arquivo de logo no site).
+   Celular: continua dominante. No PC a escala é contida de propósito — o logo
+   fica com ~55–60% da largura, deixando respiro pro resto da home (antes
+   ocupava a tela inteira). */
 .wordmark {
   margin: 0;
   font-weight: 700;
-  font-size: clamp(3rem, 12.5vw, 11rem);
+  font-size: clamp(2.75rem, 11.5vw, 4.75rem);
   line-height: 0.9;
   letter-spacing: -0.03em;
   text-transform: uppercase;
+}
+@media (min-width: 768px) {
+  .wordmark { font-size: clamp(3rem, 8vw, 7rem); }
 }
 
 .wordmark-link {
@@ -177,6 +183,7 @@ body.menu-open { overflow: hidden; }
   gap: var(--space-md);
   padding: var(--space-2xl) var(--gutter);
 }
+.index-list[hidden] { display: none; }   /* sem coleções: a lista não ocupa espaço */
 .index-list a {
   display: flex;                   /* alvo de toque ≥44px (PERF-03): a caixa
                                       cresce até 44px, o nome fica centrado */
@@ -196,7 +203,9 @@ body.menu-open { overflow: hidden; }
   text-decoration-color: var(--color-accent);   /* sublinhado caramelo */
 }
 @media (min-width: 768px) {
-  .index-list a { font-size: clamp(2rem, 5vw, 3.25rem); }   /* desktop: um pouco menor */
+  /* Desktop: lista editorial menor — o wordmark (logo) NÃO muda */
+  .index-list { gap: var(--space-sm); padding: var(--space-md) var(--gutter) var(--space-xl); }
+  .index-list a { font-size: clamp(1.25rem, 2.4vw, 1.75rem); }
 }
 
 /* ===== FAIXAS QUE ROLAM (marquee) — decorativas, CSS puro, sem JS ===== */
@@ -240,6 +249,23 @@ body.menu-open { overflow: hidden; }
       transparent 22px 24px);
 }
 .marquee--rev { padding-top: 0; }   /* as duas faixas grudadas, cercado só em cima e embaixo */
+
+/* Desktop: faixas e cerca menores (continuam rolando). O wordmark/logo NÃO muda. */
+@media (min-width: 768px) {
+  .marquee-run { font-size: clamp(0.9375rem, 1.6vw, 1.25rem); }
+  .marquee-dot { padding: 0 var(--space-sm); }
+  .fence {
+    height: 18px;
+    background-image:
+      repeating-linear-gradient(to right,
+        var(--color-ink) 0 4px, transparent 4px 9vw),
+      linear-gradient(to bottom,
+        transparent 0 2px,     var(--color-ink) 2px 4px,
+        transparent 4px 8px,   var(--color-ink) 8px 10px,
+        transparent 10px 14px, var(--color-ink) 14px 16px,
+        transparent 16px 18px);
+  }
+}
 
 /* ===== COLEÇÕES — prints ciena: capas grandes lado a lado, legenda DENTRO do tile ===== */
 #colecoes { padding: var(--space-2xl) 0 var(--space-3xl); }
@@ -301,19 +327,17 @@ body.menu-open { overflow: hidden; }
 }
 
 /* Capa tipográfica: bloco claro GRANDE em retrato, SEM imagem — variações tonais do creme.
-   A legenda (título + história) mora DENTRO do tile, colada no rodapé da capa. */
+   A legenda (título + história) mora DENTRO do tile, colada no rodapé da capa.
+   Proporção 9/16 = formato Story do Instagram (1080×1920), igual no celular e no PC. */
 .card-cover {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  aspect-ratio: 4 / 5;          /* celular: levemente mais alto, editorial */
+  aspect-ratio: 9 / 16;          /* formato Story do Instagram */
   padding: var(--space-lg);
   border: 1px solid var(--rule);
   overflow: hidden;             /* quando a capa tem foto, o zoom fica DENTRO do tile */
-}
-@media (min-width: 768px) {
-  .card-cover { aspect-ratio: 3 / 4; }   /* desktop: retrato ciena */
 }
 .cover-1 { background: #F4F4EF; }
 .cover-2 { background: #EDE9DF; }

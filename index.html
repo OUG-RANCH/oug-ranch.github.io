@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OUG RANCH — Do campo ao rolê</title>
+  <title>OUG RANCH — LOOKBOOK</title>
   <meta name="description" content="Do campo ao rolê, sem mudar quem você é. Coleções da OUG RANCH.">
   <!-- Compartilhamento (SEO-02/03): URLs absolutas SÓ aqui em cima — no corpo do
        site tudo segue relativo (regra do README: caminho nunca começa com /). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OUG RANCH">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="OUG RANCH — Do campo ao rolê">
+  <meta property="og:title" content="OUG RANCH — LOOKBOOK">
   <meta property="og:description" content="Do campo ao rolê, sem mudar quem você é. Coleções da OUG RANCH.">
   <meta property="og:url" content="https://oug-ranch.github.io/">
   <meta property="og:image" content="https://oug-ranch.github.io/images/og-card.jpg">
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Cartão da marca OUG RANCH: wordmark preto sobre fundo creme">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="OUG RANCH — Do campo ao rolê">
+  <meta name="twitter:title" content="OUG RANCH — LOOKBOOK">
   <meta name="twitter:description" content="Do campo ao rolê, sem mudar quem você é. Coleções da OUG RANCH.">
   <meta name="twitter:image" content="https://oug-ranch.github.io/images/og-card.jpg">
   <link rel="canonical" href="https://oug-ranch.github.io/">
@@ -42,7 +42,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="icon" href="./favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-  <link rel="stylesheet" href="./css/styles.css?v=8">
+  <link rel="stylesheet" href="./css/styles.css?v=11">
 </head>
 <body>
 
@@ -71,27 +71,21 @@
 
   <main>
 
-    <!-- Lista editorial: nomes grandes, alinhados à esquerda; clicar rola até as coleções -->
-    <nav class="index-list" aria-label="coleções da marca">
-      <a href="#colecoes">SERRA BRUTA</a>
-      <a href="#colecoes">GALPAO 78</a>
-      <a href="#colecoes">ESTRADA DE TERRA</a>
-      <a href="#colecoes">CHEGADA BOIADEIRA</a>
-    </nav>
+    <!-- Lista editorial: nomes grandes, alinhados à esquerda; cada nome abre a coleção.
+         A lista é desenhada pelo js/collections-render.js a partir do js/collections.js
+         (adicionou coleção no arquivo de dados? o nome aparece aqui sozinho). -->
+    <nav class="index-list" aria-label="coleções da marca"></nav>
 
-    <!-- Faixas decorativas que rolam sozinhas (CSS puro, sem JS): 1ª ←, cercado, 2ª → -->
+    <!-- Faixas decorativas que rolam sozinhas (CSS puro, sem JS): 1ª ←, cercado, 2ª →
+         Os nomes NÃO ficam aqui: o js/collections-render.js preenche as faixas a
+         partir da lista de coleções (js/collections.js), repetindo os nomes até
+         cobrir a largura da tela — funciona com 1, 2 ou quantas coleções houver. -->
     <div class="fence" aria-hidden="true"></div>
     <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span class="marquee-run">SERRA BRUTA <span class="marquee-dot">•</span> GALPAO 78 <span class="marquee-dot">•</span> ESTRADA DE TERRA <span class="marquee-dot">•</span> CHEGADA BOIADEIRA <span class="marquee-dot">•</span>&nbsp;</span>
-        <span class="marquee-run">SERRA BRUTA <span class="marquee-dot">•</span> GALPAO 78 <span class="marquee-dot">•</span> ESTRADA DE TERRA <span class="marquee-dot">•</span> CHEGADA BOIADEIRA <span class="marquee-dot">•</span>&nbsp;</span>
-      </div>
+      <div class="marquee-track"></div>
     </div>
     <div class="marquee marquee--rev" aria-hidden="true">
-      <div class="marquee-track marquee-track--rev">
-        <span class="marquee-run">SERRA BRUTA <span class="marquee-dot">•</span> GALPAO 78 <span class="marquee-dot">•</span> ESTRADA DE TERRA <span class="marquee-dot">•</span> CHEGADA BOIADEIRA <span class="marquee-dot">•</span>&nbsp;</span>
-        <span class="marquee-run">SERRA BRUTA <span class="marquee-dot">•</span> GALPAO 78 <span class="marquee-dot">•</span> ESTRADA DE TERRA <span class="marquee-dot">•</span> CHEGADA BOIADEIRA <span class="marquee-dot">•</span>&nbsp;</span>
-      </div>
+      <div class="marquee-track marquee-track--rev"></div>
     </div>
     <div class="fence" aria-hidden="true"></div>
 

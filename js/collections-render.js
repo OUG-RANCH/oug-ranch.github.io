@@ -52,6 +52,68 @@
     })
     .map(function (x) { return x.e; });
 
+  // ----- FAIXA QUE ROLA (marquee) ------------------------------------------
+  // Os nomes vêm da MESMA lista: adicionou uma coleção, o nome entra na faixa
+  // sozinho (1 coleção = 1 nome repetido; 2 = os dois se alternando). Cada
+  // metade é repetida até passar da largura da tela, e o track tem 2 metades
+  // idênticas — por isso a faixa cobre de canto a canto, sem vão em branco.
+  var VELOCIDADE_FAIXA = 22;   // px/s — mesma sensação de rolagem da faixa antiga
+
+  function montarFaixa(track, nomes) {
+    if (!track || !nomes.length) return;
+    track.textContent = '';
+
+    var metade = document.createElement('span');
+    metade.className = 'marquee-run';
+    track.appendChild(metade);
+
+    var alvo = document.documentElement.clientWidth + 96;   // cobre a tela com folga
+    var i = 0;
+    do {
+      var nome = document.createElement('span');
+      nome.textContent = nomes[i % nomes.length];
+      metade.appendChild(nome);
+
+      var ponto = document.createElement('span');
+      ponto.className = 'marquee-dot';
+      ponto.textContent = '\u2022';
+      metade.appendChild(ponto);
+      metade.appendChild(document.createTextNode(' '));
+      i += 1;
+    } while (metade.getBoundingClientRect().width < alvo && i < 400);
+
+    track.appendChild(metade.cloneNode(true));   // 2ª metade: loop perfeito no -50%
+
+    var largura = metade.getBoundingClientRect().width;
+    if (largura > 0) {
+      track.style.animationDuration = (largura / VELOCIDADE_FAIXA).toFixed(1) + 's';
+    }
+  }
+
+  var validas = ordenadas.filter(function (e) { return SLUG_OK.test(e.slug); });
+
+  // ----- LISTA EDITORIAL DO TOPO (mesma fonte de dados) --------------------
+  // Adicionou coleção no js/collections.js? O nome entra aqui sozinho, na
+  // mesma ordem dos cartões. Sem coleções válidas, a lista some.
+  var lista = document.querySelector('.index-list');
+  if (lista) {
+    lista.textContent = '';
+    lista.hidden = validas.length === 0;
+    validas.forEach(function (e) {
+      var item = document.createElement('a');
+      item.setAttribute('href', 'colecao.html?c=' + encodeURIComponent(e.slug));
+      item.textContent = e.title;
+      lista.appendChild(item);
+    });
+  }
+
+  var nomesValidos = validas.map(function (e) { return e.title; });
+
+  var faixas = document.querySelectorAll('.marquee-track');
+  for (var f = 0; f < faixas.length; f += 1) {
+    montarFaixa(faixas[f], nomesValidos);
+  }
+
   // Limpa o que tiver no lugar antes de desenhar os cartões novos.
   mount.textContent = '';
 
