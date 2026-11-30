@@ -7,3 +7,6 @@ FAVE CON.png
 # pastas locais (prints de referência, vault do Obsidian) — não vão pro site
 PRINTS/
 .obsidian/
+# notas internas do projeto (planejamento e instruções do agente) — ficam só no PC
+.planning/
+AGENTS.md
